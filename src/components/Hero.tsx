@@ -4,12 +4,7 @@ import { portfolioData } from '../data/portfolio';
 import { RollingText, SectionReveal, StaggeredHeading } from './MotionPrimitives';
 import { TechIcon } from './TechIcons';
 
-interface HeroProps {
-  hasResumePdf: boolean;
-  onOpenResumeModal: () => void;
-}
-
-export const Hero: React.FC<HeroProps> = ({ hasResumePdf, onOpenResumeModal }) => {
+export const Hero: React.FC = () => {
   const repeatedIcons = [...portfolioData.heroMarqueeIcons, ...portfolioData.heroMarqueeIcons];
 
   return (
@@ -37,21 +32,15 @@ export const Hero: React.FC<HeroProps> = ({ hasResumePdf, onOpenResumeModal }) =
                   <ArrowRight size={16} strokeWidth={2.2} aria-hidden="true" />
                 </a>
 
-                {hasResumePdf ? (
-                  <a
-                    href={portfolioData.resumeAssetPath}
-                    download="Kawin_D_Resume.pdf"
-                    className="btn btn--outline btn--md"
-                  >
-                    <FileText size={16} aria-hidden="true" />
-                    <RollingText label="Resume PDF" />
-                  </a>
-                ) : (
-                  <button type="button" className="btn btn--outline btn--md" onClick={onOpenResumeModal}>
-                    <FileText size={16} aria-hidden="true" />
-                    <RollingText label="View Resume" />
-                  </button>
-                )}
+                <a
+                  href={portfolioData.resumeAssetPath}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="btn btn--outline btn--md"
+                >
+                  <FileText size={16} aria-hidden="true" />
+                  <RollingText label="View Resume" />
+                </a>
 
                 <div className="hero__socials" aria-label="Social Profiles">
                   <a

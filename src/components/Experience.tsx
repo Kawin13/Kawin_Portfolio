@@ -4,12 +4,7 @@ import { ArrowDown, ArrowRight } from 'lucide-react';
 import { portfolioData } from '../data/portfolio';
 import { RollingText, SectionReveal, StaggeredHeading } from './MotionPrimitives';
 
-interface ExperienceProps {
-  hasResumePdf: boolean;
-  onOpenResumeModal: () => void;
-}
-
-export const Experience: React.FC<ExperienceProps> = ({ hasResumePdf, onOpenResumeModal }) => {
+export const Experience: React.FC = () => {
   const { experienceSection } = portfolioData;
   const [openIds, setOpenIds] = useState<Record<string, boolean>>({
     [experienceSection.items[0].id]: true,
@@ -93,21 +88,14 @@ export const Experience: React.FC<ExperienceProps> = ({ hasResumePdf, onOpenResu
         </SectionReveal>
 
         <div className="experience-cta">
-          {hasResumePdf ? (
-            <a
-              href={portfolioData.resumeAssetPath}
-              download="Kawin_D_Resume.pdf"
-              className="btn btn--primary btn--md"
-            >
-              <RollingText label="Download My CV" />
-              <ArrowRight size={16} strokeWidth={2.2} aria-hidden="true" />
-            </a>
-          ) : (
-            <button type="button" className="btn btn--primary btn--md" onClick={onOpenResumeModal}>
-              <RollingText label="View Full Resume" />
-              <ArrowRight size={16} strokeWidth={2.2} aria-hidden="true" />
-            </button>
-          )}
+          <a
+            href={portfolioData.resumeAssetPath}
+            download="Kawin_D_Resume.pdf"
+            className="btn btn--primary btn--md"
+          >
+            <RollingText label="Download My CV" />
+            <ArrowRight size={16} strokeWidth={2.2} aria-hidden="true" />
+          </a>
         </div>
       </div>
     </section>
