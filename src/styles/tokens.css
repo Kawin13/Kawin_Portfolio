@@ -1,0 +1,38 @@
+/* FastFolio-aligned design system tokens for Kawin.D */
+:root {
+  /* Backgrounds & Surfaces */
+  --bg-primary: #141414;
+  --bg-surface: #181818;
+  --bg-surface-hover: #1d1d1d;
+  --overlay-dark: rgba(0, 0, 0, 0.8);
+
+  /* Text Hierarchy */
+  --text-primary: #ffffff;
+  --text-muted: rgba(255, 255, 255, 0.56);
+  --text-tertiary: rgba(255, 255, 255, 0.74);
+
+  /* Buttons & Accents */
+  --btn-primary-bg: #ffffff;
+  --btn-primary-text: #141414;
+  --border-button: rgba(255, 255, 255, 0.75);
+  --border-hairline: rgba(255, 255, 255, 0.05);
+  --border-subtle: rgba(255, 255, 255, 0.1);
+  --accent-available: #1dbf73;
+
+  /* Typography */
+  --font-heading: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: 'InterDisplay', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Radii */
+  --radius-pill: 80px;
+  --radius-full: 100px;
+  --radius-card: 20px;
+  --radius-inner: 14px;
+  --radius-media: 12px;
+  --radius-badge: 12px;
+
+  /* Layout */
+  --container-max: 1040px;
+  --nav-height: 88px;
+}
