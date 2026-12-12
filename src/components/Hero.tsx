@@ -80,7 +80,7 @@ export const Hero: React.FC<HeroProps> = ({ hasResumePdf, onOpenResumeModal }) =
               <div className="hero__marquee-track">
                 {repeatedIcons.map((item, idx) => (
                   <div key={`${item.name}-${idx}`} className="hero-tech-tile" title={item.name}>
-                    <TechIcon iconKey={item.iconKey} size={22} />
+                    <TechIcon iconKey={item.iconKey} size={34} />
                   </div>
                 ))}
               </div>

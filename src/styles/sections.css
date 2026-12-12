@@ -263,9 +263,9 @@
 }
 
 .hero-tech-tile {
-  width: 52px;
-  height: 52px;
-  border-radius: var(--radius-badge);
+  width: 68px;
+  height: 64px;
+  border-radius: 14px;
   background-color: var(--bg-surface);
   border: 1px solid var(--border-hairline);
   display: flex;
@@ -417,8 +417,8 @@
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  padding: 12px 18px;
-  border-radius: 14px;
+  padding: 12px 20px;
+  border-radius: var(--radius-pill);
   background-color: var(--bg-surface);
   border: 1px solid var(--border-hairline);
   color: var(--text-primary);
