@@ -18,6 +18,7 @@ export interface ExperienceItem {
   company: string;
   duration: string;
   mode?: string;
+  summary?: string;
   bullets: string[];
   technologies: string[];
 }
@@ -47,11 +48,17 @@ export interface SkillCategory {
   skills: { name: string; iconKey: string }[];
 }
 
+export interface AboutHighlight {
+  label: string;
+  value: string;
+  sub?: string;
+}
+
 export const portfolioData = {
   brand: 'Kawin.D',
   fullName: 'Kawin D',
   role: 'Full-Stack Developer | AI & Data Science',
-  headline: 'Building Intelligent Digital Experiences.',
+  headline: 'Building Intelligent Software &\nAI-Powered Experiences.',
   availability: 'Open to Internships & Collaborations',
   location: 'Erode, Tamil Nadu, India',
   email: 'kawindharma@gmail.com',
@@ -62,7 +69,7 @@ export const portfolioData = {
   githubUrl: 'https://github.com/Kawin13',
   linkedinUrl: 'https://www.linkedin.com/in/kawin-dharmaraj-279319273/',
   heroSummary:
-    'Third-year B.Tech Artificial Intelligence and Data Science student building practical full-stack applications, REST APIs, and AI-integrated software with Python, Java, React, and FastAPI.',
+    "I'm a third-year B.Tech Artificial Intelligence and Data Science student passionate about building practical full-stack applications, scalable backend systems, and AI-powered software using Python, Java, React, and FastAPI.",
   heroMarqueeIcons: [
     { name: 'Python', iconKey: 'python' },
     { name: 'React.js', iconKey: 'react' },
@@ -78,33 +85,35 @@ export const portfolioData = {
   about: {
     eyebrow: 'ABOUT ME',
     heading: 'Engineering Practical Software & AI Systems',
-    subtitle: 'Combining full-stack fundamentals with applied machine learning and generative AI.',
+    subtitle: '',
+    seeking: 'Seeking: Full-Stack Development • Software Engineering • Python • Java • AI Internships',
     paragraphs: [
-      'I am a third-year B.Tech Artificial Intelligence and Data Science student at VSB Engineering College, Karur (2024–2028), focused on Full-Stack, Software, Python, Java, and AI engineering.',
-      'Across internships and personal projects, I have worked on backend REST APIs with FastAPI and Spring Boot, React and TypeScript interfaces, relational and in-memory data stores with MySQL, PostgreSQL, and Redis, and practical AI integrations including local LLMs via Ollama, Google Gemini, and YOLOv8 computer vision.',
+      'I am a third-year B.Tech Artificial Intelligence and Data Science student at VSB Engineering College, Karur (2024–2028), with a strong interest in full-stack development, software engineering, and applied artificial intelligence.',
+      'I enjoy transforming ideas into functional software through backend development, responsive user interfaces, database integration, and AI-powered features.',
+      'Through internships and personal projects, I have gained practical experience working with FastAPI, Spring Boot, React, TypeScript, MySQL, PostgreSQL, Redis, and AI technologies such as Ollama, Google Gemini, and YOLOv8.',
+      'I focus on developing useful applications that combine reliable software architecture with intelligent functionality.',
     ],
     highlights: [
       {
         label: 'Academic Track',
-        value: 'B.Tech AI & Data Science',
-        sub: 'VSB Engineering College • 2024–2028 • CGPA 7.87 / 10',
+        value: 'B.Tech Artificial Intelligence and Data Science',
+        sub: 'VSB Engineering College, Karur • 2024–2028 • CGPA: 7.87 / 10',
       },
       {
         label: 'Core Focus',
-        value: 'Full-Stack & Applied AI',
-        sub: 'FastAPI, Spring Boot, React.js, LLMs & Computer Vision',
+        value: 'Full-Stack Development & Applied AI',
       },
       {
         label: 'Languages',
-        value: 'English (Fluent) & Tamil (Native)',
-        sub: 'Based in Erode, Tamil Nadu, India',
+        value: 'English and Tamil',
+        sub: 'Erode, Tamil Nadu, India',
       },
-    ],
+    ] satisfies AboutHighlight[],
   },
   skillsSection: {
     eyebrow: 'TECH STACK',
-    heading: 'Tools I Build With',
-    subtitle: 'Technologies used across my internships, coursework, and software projects.',
+    heading: 'Technologies Behind My Work',
+    subtitle: 'Technologies and tools I have worked with across my internships, academic learning, and software projects.',
     categories: [
       {
         id: 'languages',
@@ -143,11 +152,12 @@ export const portfolioData = {
         title: 'AI & Data Science',
         skills: [
           { name: 'Generative AI & NLP', iconKey: 'ai' },
-          { name: 'LLM Integration', iconKey: 'llm' },
+          { name: 'Large Language Model Integration', iconKey: 'llm' },
           { name: 'Ollama (Qwen 8B)', iconKey: 'ollama' },
-          { name: 'Gemini API', iconKey: 'gemini' },
+          { name: 'Google Gemini API', iconKey: 'gemini' },
           { name: 'YOLOv8', iconKey: 'vision' },
-          { name: 'scikit-learn & XGBoost', iconKey: 'ml' },
+          { name: 'scikit-learn', iconKey: 'ml' },
+          { name: 'XGBoost', iconKey: 'ml' },
         ],
       },
       {
@@ -158,7 +168,7 @@ export const portfolioData = {
           { name: 'GitHub', iconKey: 'github' },
           { name: 'Docker', iconKey: 'docker' },
           { name: 'Docker Compose', iconKey: 'docker' },
-          { name: 'VS Code', iconKey: 'vscode' },
+          { name: 'Visual Studio Code', iconKey: 'vscode' },
           { name: 'MySQL Workbench', iconKey: 'mysql' },
         ],
       },
@@ -166,19 +176,23 @@ export const portfolioData = {
   },
   projectsSection: {
     eyebrow: 'PROJECTS',
-    heading: 'Projects I’ve Shipped',
-    subtitle: 'Selected full-stack and AI systems built with documented architectures and public repositories.',
+    heading: "Projects I've Built",
+    subtitle:
+      'A selection of software and AI-powered applications demonstrating my approach to problem-solving, system development, and practical implementation.',
     projects: [
       {
         id: 'zyntrix-ai',
         title: 'Zyntrix AI',
         subtitle: 'Multi-Model & Local-First AI Orchestration Platform',
         description:
-          'A multi-model AI workflow orchestration platform that dynamically selects, combines, verifies, and executes AI models and agents across local Ollama and cloud providers.',
+          'Zyntrix AI is a multi-model AI orchestration platform designed to coordinate AI models and agents across local and cloud providers. It brings model routing, contextual retrieval, memory management, and agent execution together in a unified workspace.',
         features: [
-          'Dynamic model router across 7 modes (Auto, Quality, Speed, Cost, Reasoning, Privacy) with local Ollama & cloud registries',
-          'Workspace-isolated RAG context engine (ChromaDB + Sentence Transformers), memory management, and BoundedPlanner DAG execution',
-          'AES-256-GCM encrypted provider keys, JWT/Google OAuth, Redis locking, RBAC, and telemetry audit logging',
+          'Dynamic model routing with configurable execution modes across local Ollama and cloud model providers.',
+          'Retrieval-Augmented Generation (RAG) using ChromaDB and Sentence Transformers with workspace-isolated context.',
+          'Memory management and bounded DAG-based agent execution through BoundedPlanner.',
+          'Secure provider credential storage using AES-256-GCM encryption.',
+          'Authentication using JWT and Google OAuth.',
+          'Redis-based locking, role-based access control, and telemetry audit logging.',
         ],
         stack: ['Python', 'FastAPI', 'React', 'TypeScript', 'Vite', 'SQLAlchemy', 'Redis', 'ChromaDB', 'Ollama'],
         githubUrl: 'https://github.com/Kawin13/Zyntrix-AI',
@@ -191,11 +205,15 @@ export const portfolioData = {
         title: 'RecoverAI',
         subtitle: 'Autonomous AI Revenue Recovery Agent',
         description:
-          'An AI agent addressing revenue lost to failed digital payments and abandoned checkouts through real-time event ingestion, failure root-cause diagnosis, and ML propensity scoring.',
+          'RecoverAI is an AI-powered revenue recovery platform designed to help businesses address failed digital payments and abandoned checkouts. It processes payment events, identifies failure causes, and uses machine learning to recommend suitable recovery actions.',
         features: [
-          'Expected Recovery Value (ERV) mathematical optimizer choosing smart checkout links, WhatsApp/SMS/email prompts, or payment-method switching',
-          'scikit-learn & XGBoost recovery scoring paired with Gemini-generated localized messaging and fintech guardrails',
-          'Multi-tenant Supabase PostgreSQL backend, SSE live stream bus, and Razorpay test-mode integration',
+          'Real-time payment event ingestion and failure diagnosis.',
+          'Expected Recovery Value (ERV) optimization to select appropriate recovery strategies.',
+          'Machine learning-based recovery propensity scoring using scikit-learn and XGBoost.',
+          'Gemini-powered localized recovery messaging.',
+          'Recovery options involving smart checkout links, WhatsApp, SMS, email, and payment-method switching.',
+          'Multi-tenant Supabase PostgreSQL backend with Server-Sent Events for live updates.',
+          'Razorpay test-mode integration.',
         ],
         stack: ['React', 'TypeScript', 'Vite', 'Python', 'FastAPI', 'scikit-learn', 'XGBoost', 'Gemini API', 'PostgreSQL', 'Razorpay'],
         githubUrl: 'https://github.com/Kawin13/RecoverAi',
@@ -209,11 +227,14 @@ export const portfolioData = {
         title: 'Crowd Density Monitoring & Management System',
         subtitle: 'Three-Service Real-Time Occupancy Intelligence Platform',
         description:
-          'A three-service platform turning CCTV RTSP streams and uploaded video into real-time occupancy data and automated safety alerts stored in MySQL.',
+          'A real-time crowd monitoring system that processes CCTV streams and uploaded videos to detect people, monitor occupancy levels, and generate automated safety alerts.',
         features: [
-          'YOLOv8 person detection on live RTSP streams and video uploads mapped against capacity and a five-level risk scale (Low to Overcrowded)',
-          'Java 21 Spring Boot REST API with JWT authentication, role-based access, threshold alerts, and hourly/peak-hour analytics',
-          'PDF & Excel compliance report export and full containerization via Docker Compose',
+          'YOLOv8-based person detection using live RTSP streams and uploaded videos.',
+          'Crowd capacity monitoring with a five-level risk classification system.',
+          'Java 21 Spring Boot REST API with JWT authentication and role-based access control.',
+          'Occupancy analytics, including hourly and peak-hour statistics.',
+          'PDF and Excel compliance report generation.',
+          'Three-service architecture with Docker Compose containerization.',
         ],
         stack: ['React.js', 'Vite', 'Java 21', 'Spring Boot', 'FastAPI', 'YOLOv8', 'MySQL', 'Docker Compose'],
         githubUrl: 'https://github.com/Kawin13/Crowd-density-monitoring-and-management-system',
@@ -224,8 +245,9 @@ export const portfolioData = {
   },
   experienceSection: {
     eyebrow: 'EXPERIENCE',
-    heading: 'Internship Experience',
-    subtitle: 'Practical engineering and industry-integrated training across AI, workflow automation, and full-stack development.',
+    heading: 'Professional & Internship Experience',
+    subtitle:
+      'Practical experience gained through industry internships, software development, and hands-on work with AI and application technologies.',
     items: [
       {
         id: 'techzolo',
@@ -233,9 +255,13 @@ export const portfolioData = {
         company: 'TechZolo Technologies LLP',
         duration: '3 Months',
         mode: 'Hybrid',
+        summary:
+          'Contributed to Vikrm AI, an AI-powered application developed using Python, FastAPI, React.js, Vite, MySQL, Redis, and Docker Compose.',
         bullets: [
-          'Contributed to Vikrm AI, an AI-powered application built with Python, FastAPI, React.js, Vite, MySQL, Redis, and Docker Compose.',
-          'Worked on local LLM integration (Qwen 8B via Ollama) and on backend API, database, and frontend-backend integration.',
+          'Worked on backend API development and application integration.',
+          'Contributed to database operations and backend functionality.',
+          'Explored local Large Language Model integration using Qwen 8B through Ollama.',
+          'Worked with frontend and backend components to support application integration.',
         ],
         technologies: ['Python', 'FastAPI', 'React.js', 'Vite', 'MySQL', 'Redis', 'Ollama (Qwen 8B)', 'Docker Compose'],
       },
@@ -243,21 +269,27 @@ export const portfolioData = {
         id: 'pegasystems',
         role: 'National Internship Program',
         company: 'Pegasystems Worldwide India Private Limited',
-        duration: '4 Aug 2026 – 3 Sep 2026',
-        mode: 'In collaboration with SmartBridge',
+        duration: '4 August 2026 – 3 September 2026',
+        mode: 'In Collaboration With: SmartBridge • 60 Hours',
+        summary:
+          'Completed an industry-integrated internship focused on the Pega Platform, low-code application development, workflow automation, and business process management.',
         bullets: [
-          'Completed 60 hours of industry-integrated learning in workflow automation, low-code development, and real-world project implementation, in collaboration with SmartBridge.',
+          'Low-code application development.',
+          'Workflow design and automation.',
+          'Business process management.',
+          'Practical platform-based implementation.',
         ],
-        technologies: ['Workflow Automation', 'Low-Code Development', 'Pega Platform', 'SmartBridge'],
+        technologies: ['Pega Platform', 'Workflow Automation', 'Low-Code Development'],
       },
       {
         id: 'infosys',
-        role: 'Internship 6.0, Intern',
+        role: 'Internship 6.0',
         company: 'Infosys Springboard',
-        duration: 'Dec 2025 – Feb 2026',
-        bullets: [
-          'Worked on a Real-Time Maritime Vessel Tracking and Port Analytics System with Safety Visualization Tools, covering vessel tracking, port analytics, and safety visualization; completed the mandatory assignment.',
-        ],
+        duration: 'December 2025 – February 2026',
+        mode: 'Project: Real-Time Maritime Vessel Tracking and Port Analytics System with Safety Visualization Tools.',
+        summary:
+          'Worked on an internship project focused on maritime vessel tracking, port analytics, and safety visualization. Completed the mandatory internship assignment and gained exposure to practical application development.',
+        bullets: [],
         technologies: ['Vessel Tracking', 'Port Analytics', 'Safety Visualization'],
       },
     ] satisfies ExperienceItem[],
@@ -265,16 +297,17 @@ export const portfolioData = {
   educationSection: {
     eyebrow: 'EDUCATION',
     heading: 'Academic Background',
-    subtitle: 'Grounded in core computer science, artificial intelligence, and data science.',
+    subtitle:
+      'Building a strong foundation in computer science, artificial intelligence, and data science through academic learning and practical development.',
     items: [
       {
         id: 'vsb',
         institution: 'VSB Engineering College, Karur',
-        degree: 'B.Tech in Artificial Intelligence and Data Science (Third Year)',
-        duration: '2024 – 2028',
+        degree: 'Bachelor of Technology — Artificial Intelligence and Data Science',
+        duration: '2024–2028',
         highlights: [
           { label: 'CGPA', value: '7.87 / 10' },
-          { label: 'Status', value: 'Third Year Undergraduate' },
+          { label: 'Academic Status', value: 'Third-Year Undergraduate' },
         ],
       },
       {
@@ -291,17 +324,17 @@ export const portfolioData = {
   },
   certificationsSection: {
     eyebrow: 'CERTIFICATIONS',
-    heading: 'Credentials & Hackathons',
-    subtitle: 'Verified coursework, certifications, and competitive technical events.',
+    heading: 'Certifications & Technical Achievements',
+    subtitle: 'Professional learning, technical certifications, and participation in technology-focused events.',
     certifications: [
       {
         id: 'nptel',
         issuer: 'NPTEL — IIT Kharagpur',
         title: 'Cloud Computing',
         badge: 'ELITE • 84%',
-        period: 'Jul–Oct 2026 (12 Weeks)',
-        details: 'Consolidated score: 84% (Assignments 25/25, Proctored Exam 58.5/75).',
-        items: ['Cloud Architecture', 'Virtualization & Service Models', 'Distributed Computing'],
+        period: 'July–October 2026 (12 Weeks)',
+        details: 'Assignments: 25/25 • Proctored Examination: 58.5/75 • Consolidated Score: 84%',
+        items: ['Cloud Architecture', 'Virtualization and Service Models', 'Distributed Computing'],
         featured: true,
       },
       {
@@ -313,36 +346,40 @@ export const portfolioData = {
       {
         id: 'nasscom',
         issuer: 'NASSCOM FutureSkills Prime',
-        title: 'Digital & GenAI Fluency',
+        title: 'Digital & Generative AI Fluency',
         items: ['IoT and Digital Transformation (Gold)', 'Generative AI Fluency'],
       },
       {
         id: 'other-certs',
-        issuer: 'Great Learning • Cisco • Udemy',
+        issuer: 'Great Learning, Cisco & Udemy',
         title: 'Additional Technical Certifications',
         items: [
-          'Prompt Engineering Masterclass (Great Learning)',
-          'Introduction to IoT and Digital Transformation (Cisco)',
-          'C++ and Java Crash Course (Udemy)',
-          'Agile Fundamentals (Udemy)',
-          'Portfolio Website Development (Udemy)',
+          'Prompt Engineering Masterclass — Great Learning',
+          'Introduction to IoT and Digital Transformation — Cisco',
+          'C++ and Java Crash Course — Udemy',
+          'Agile Fundamentals — Udemy',
+          'Portfolio Website Development — Udemy',
         ],
       },
     ] satisfies CertificationGroup[],
     hackathons: [
-      'SNS iHUB 24-Hour Hackathon, Coimbatore (22–23 Aug 2026): presented RecoverAI.',
-      'THIRAN (Sri Eshwar College of Engineering); Build With AI (Innovatex 4.0 International Tech Fest).',
-      'Fastathon (SRM Institute of Science and Technology).',
+      'SNS iHUB 24-Hour Hackathon, Coimbatore (22–23 August 2026) — Presented RecoverAI.',
+      'THIRAN — Sri Eshwar College of Engineering.',
+      'Build With AI — Innovatex 4.0 International Tech Fest.',
+      'Fastathon — SRM Institute of Science and Technology.',
     ],
   },
   contactSection: {
     eyebrow: 'CONTACT',
-    heading: 'Let’s Build Something Useful',
-    subtitle:
-      'Currently seeking Full-Stack, Software, Python, Java, and AI internship opportunities. Reach out directly via email, phone, LinkedIn, or GitHub.',
+    heading: "Let's Build Something Useful",
+    paragraphs: [
+      "I'm currently seeking internship opportunities in Full-Stack Development, Software Engineering, Python, Java, and Artificial Intelligence.",
+      "I'm interested in collaborating on meaningful projects, solving practical technical challenges, and learning through real-world development opportunities.",
+      'Feel free to connect with me through email, LinkedIn, or GitHub.',
+    ],
   },
   footer: {
-    bio: 'Artificial Intelligence & Data Science student building practical full-stack applications and AI-integrated systems.',
+    bio: 'Artificial Intelligence and Data Science student passionate about building practical software applications and intelligent digital solutions.',
     copyright: '© 2026 Kawin.D. All rights reserved.',
   },
 } as const;

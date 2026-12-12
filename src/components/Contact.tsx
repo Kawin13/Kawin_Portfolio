@@ -27,7 +27,13 @@ export const Contact: React.FC = () => {
             </SectionReveal>
             <StaggeredHeading id="contact-heading" as="h2" text={contactSection.heading} />
             <SectionReveal y={20}>
-              <p className="contact-banner__subtitle">{contactSection.subtitle}</p>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', alignItems: 'center' }}>
+                {contactSection.paragraphs.map((paragraph, index) => (
+                  <p key={index} className="contact-banner__subtitle">
+                    {paragraph}
+                  </p>
+                ))}
+              </div>
             </SectionReveal>
 
             <SectionReveal y={50} delay={0.1}>

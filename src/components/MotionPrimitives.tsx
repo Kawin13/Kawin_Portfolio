@@ -77,13 +77,19 @@ export const StaggeredHeading: React.FC<StaggeredTextProps> = ({
   mount = false,
 }) => {
   const shouldReduceMotion = useReducedMotion();
-  const words = text.split(' ');
+  const lines = text.split('\n');
+  const accessibleText = text.replace(/\n+/g, ' ');
   const Tag = as;
 
   if (shouldReduceMotion) {
     return (
-      <Tag id={id} className={className}>
-        {text}
+      <Tag id={id} className={className} aria-label={accessibleText}>
+        {lines.map((line, lineIndex) => (
+          <React.Fragment key={lineIndex}>
+            {line}
+            {lineIndex < lines.length - 1 && <br />}
+          </React.Fragment>
+        ))}
       </Tag>
     );
   }
@@ -91,35 +97,42 @@ export const StaggeredHeading: React.FC<StaggeredTextProps> = ({
   let runningIndex = 0;
 
   return (
-    <Tag id={id} className={className} aria-label={text}>
-      {words.map((word, wordIndex) => (
-        <span
-          key={`${word}-${wordIndex}`}
-          style={{ display: 'inline-block', whiteSpace: 'nowrap', marginRight: '0.26em' }}
-          aria-hidden="true"
-        >
-          {word.split('').map((char, charIndex) => {
-            const delay = runningIndex * 0.016;
-            runningIndex += 1;
-            const targetState = { opacity: 1, y: 0, filter: 'blur(0px)' };
+    <Tag id={id} className={className} aria-label={accessibleText}>
+      {lines.map((line, lineIndex) => (
+        <span key={lineIndex} style={{ display: 'block' }} aria-hidden="true">
+          {line.split(' ').map((word, wordIndex, lineWords) => (
+            <span
+              key={`${word}-${wordIndex}`}
+              style={{
+                display: 'inline-block',
+                whiteSpace: 'nowrap',
+                marginRight: wordIndex < lineWords.length - 1 ? '0.26em' : undefined,
+              }}
+            >
+              {word.split('').map((char, charIndex) => {
+                const delay = runningIndex * 0.016;
+                runningIndex += 1;
+                const targetState = { opacity: 1, y: 0, filter: 'blur(0px)' };
 
-            return (
-              <motion.span
-                key={`${char}-${charIndex}`}
-                style={{ display: 'inline-block', willChange: 'transform, filter, opacity' }}
-                initial={{ opacity: 0.001, y: 10, filter: 'blur(10px)' }}
-                animate={mount ? targetState : undefined}
-                whileInView={mount ? undefined : targetState}
-                viewport={mount ? undefined : { once: true, amount: 0.35 }}
-                transition={{
-                  ...FASTFOLIO_TEXT_SPRING,
-                  delay,
-                }}
-              >
-                {char}
-              </motion.span>
-            );
-          })}
+                return (
+                  <motion.span
+                    key={`${char}-${charIndex}`}
+                    style={{ display: 'inline-block', willChange: 'transform, filter, opacity' }}
+                    initial={{ opacity: 0.001, y: 10, filter: 'blur(10px)' }}
+                    animate={mount ? targetState : undefined}
+                    whileInView={mount ? undefined : targetState}
+                    viewport={mount ? undefined : { once: true, amount: 0.35 }}
+                    transition={{
+                      ...FASTFOLIO_TEXT_SPRING,
+                      delay,
+                    }}
+                  >
+                    {char}
+                  </motion.span>
+                );
+              })}
+            </span>
+          ))}
         </span>
       ))}
     </Tag>

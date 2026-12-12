@@ -13,9 +13,11 @@ export const About: React.FC = () => {
             <span className="eyebrow-pill eyebrow-pill--dark">{about.eyebrow}</span>
           </SectionReveal>
           <StaggeredHeading id="about-heading" as="h2" text={about.heading} />
-          <SectionReveal y={20}>
-            <p className="section-subtitle">{about.subtitle}</p>
-          </SectionReveal>
+          {about.subtitle && (
+            <SectionReveal y={20}>
+              <p className="section-subtitle">{about.subtitle}</p>
+            </SectionReveal>
+          )}
         </div>
 
         <SectionReveal y={50}>
@@ -29,7 +31,7 @@ export const About: React.FC = () => {
                 ))}
               </div>
               <div style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--text-tertiary)' }}>
-                Seeking: Full-Stack • Software • Python • Java • AI Internships
+                {about.seeking}
               </div>
             </div>
 
@@ -38,7 +40,7 @@ export const About: React.FC = () => {
                 <div key={item.label} className="about-stat-item">
                   <span className="about-stat-item__label">{item.label}</span>
                   <span className="about-stat-item__value">{item.value}</span>
-                  <span className="about-stat-item__sub">{item.sub}</span>
+                  {item.sub && <span className="about-stat-item__sub">{item.sub}</span>}
                 </div>
               ))}
             </div>

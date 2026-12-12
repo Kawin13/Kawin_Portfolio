@@ -76,11 +76,20 @@ export const Experience: React.FC = () => {
                         exit={shouldReduceMotion ? { opacity: 0 } : { height: 0, opacity: 0 }}
                         transition={shouldReduceMotion ? { duration: 0 } : ACCORDION_SPRING}
                       >
-                        <ul className="exp-card__bullets">
-                          {item.bullets.map((bullet) => (
-                            <li key={bullet}>{bullet}</li>
-                          ))}
-                        </ul>
+                        <div style={{ paddingTop: '16px', paddingBottom: '18px', display: 'flex', flexDirection: 'column', gap: '12px' }}>
+                          {item.summary && (
+                            <p style={{ fontSize: '15.5px', fontWeight: 400, lineHeight: 1.6, color: 'rgba(255,255,255,0.74)' }}>
+                              {item.summary}
+                            </p>
+                          )}
+                          {item.bullets.length > 0 && (
+                            <ul className="exp-card__bullets" style={{ paddingTop: 0, paddingBottom: 0 }}>
+                              {item.bullets.map((bullet) => (
+                                <li key={bullet}>{bullet}</li>
+                              ))}
+                            </ul>
+                          )}
+                        </div>
                         <div className="exp-card__tags">
                           {item.technologies.map((tech) => (
                             <span key={tech} className="project-tag">
