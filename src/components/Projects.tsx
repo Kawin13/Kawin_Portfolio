@@ -2,7 +2,7 @@ import React from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowRight, Code2, Image as ImageIcon } from 'lucide-react';
 import { portfolioData } from '../data/portfolio';
-import { RollingText, StaggeredHeading } from './MotionPrimitives';
+import { RollingText, SectionReveal, StaggeredHeading } from './MotionPrimitives';
 
 const CARD_SPRING = {
   type: 'spring' as const,
@@ -26,9 +26,13 @@ export const Projects: React.FC = () => {
     <section id="projects" className="section section--surface" aria-labelledby="projects-heading">
       <div className="container">
         <div className="section-header">
-          <span className="eyebrow-pill eyebrow-pill--dark">{projectsSection.eyebrow}</span>
+          <SectionReveal y={50}>
+            <span className="eyebrow-pill eyebrow-pill--dark">{projectsSection.eyebrow}</span>
+          </SectionReveal>
           <StaggeredHeading id="projects-heading" as="h2" text={projectsSection.heading} />
-          <p className="section-subtitle">{projectsSection.subtitle}</p>
+          <SectionReveal y={20}>
+            <p className="section-subtitle">{projectsSection.subtitle}</p>
+          </SectionReveal>
         </div>
 
         <div className="projects-grid">

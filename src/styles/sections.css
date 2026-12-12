@@ -210,6 +210,13 @@
   gap: 12px;
 }
 
+.hero__secondary-actions {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
 .hero__socials {
   display: flex;
   align-items: center;

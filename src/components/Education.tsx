@@ -9,12 +9,16 @@ export const Education: React.FC = () => {
     <section id="education" className="section section--surface" aria-labelledby="education-heading">
       <div className="container">
         <div className="section-header">
-          <span className="eyebrow-pill eyebrow-pill--dark">{educationSection.eyebrow}</span>
+          <SectionReveal y={50}>
+            <span className="eyebrow-pill eyebrow-pill--dark">{educationSection.eyebrow}</span>
+          </SectionReveal>
           <StaggeredHeading id="education-heading" as="h2" text={educationSection.heading} />
-          <p className="section-subtitle">{educationSection.subtitle}</p>
+          <SectionReveal y={20}>
+            <p className="section-subtitle">{educationSection.subtitle}</p>
+          </SectionReveal>
         </div>
 
-        <SectionReveal>
+        <SectionReveal y={50}>
           <div className="education-grid">
             {educationSection.items.map((edu) => (
               <article key={edu.id} className="edu-card">

@@ -14,12 +14,16 @@ export const Certifications: React.FC = () => {
     >
       <div className="container">
         <div className="section-header">
-          <span className="eyebrow-pill eyebrow-pill--surface">{certificationsSection.eyebrow}</span>
+          <SectionReveal y={50}>
+            <span className="eyebrow-pill eyebrow-pill--surface">{certificationsSection.eyebrow}</span>
+          </SectionReveal>
           <StaggeredHeading id="certifications-heading" as="h2" text={certificationsSection.heading} />
-          <p className="section-subtitle">{certificationsSection.subtitle}</p>
+          <SectionReveal y={20}>
+            <p className="section-subtitle">{certificationsSection.subtitle}</p>
+          </SectionReveal>
         </div>
 
-        <SectionReveal>
+        <SectionReveal y={50}>
           <div className="certs-grid">
             {certificationsSection.certifications.map((cert) => (
               <article

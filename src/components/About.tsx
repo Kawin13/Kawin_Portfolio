@@ -9,12 +9,16 @@ export const About: React.FC = () => {
     <section id="about" className="section section--surface" aria-labelledby="about-heading">
       <div className="container">
         <div className="section-header">
-          <span className="eyebrow-pill eyebrow-pill--dark">{about.eyebrow}</span>
+          <SectionReveal y={50}>
+            <span className="eyebrow-pill eyebrow-pill--dark">{about.eyebrow}</span>
+          </SectionReveal>
           <StaggeredHeading id="about-heading" as="h2" text={about.heading} />
-          <p className="section-subtitle">{about.subtitle}</p>
+          <SectionReveal y={20}>
+            <p className="section-subtitle">{about.subtitle}</p>
+          </SectionReveal>
         </div>
 
-        <SectionReveal>
+        <SectionReveal y={50}>
           <div className="about-grid">
             <div className="about-card">
               <div className="about-card__paragraphs">

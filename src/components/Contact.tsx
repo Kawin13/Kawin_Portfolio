@@ -20,23 +20,29 @@ export const Contact: React.FC = () => {
   return (
     <section id="contact" className="section section--surface" aria-labelledby="contact-heading">
       <div className="container">
-        <SectionReveal>
+        <SectionReveal y={50}>
           <div className="contact-banner">
-            <span className="eyebrow-pill eyebrow-pill--surface">{contactSection.eyebrow}</span>
+            <SectionReveal y={50}>
+              <span className="eyebrow-pill eyebrow-pill--surface">{contactSection.eyebrow}</span>
+            </SectionReveal>
             <StaggeredHeading id="contact-heading" as="h2" text={contactSection.heading} />
-            <p className="contact-banner__subtitle">{contactSection.subtitle}</p>
+            <SectionReveal y={20}>
+              <p className="contact-banner__subtitle">{contactSection.subtitle}</p>
+            </SectionReveal>
 
-            <div className="contact-banner__actions">
-              <a href={`mailto:${portfolioData.email}`} className="btn btn--primary btn--md">
-                <RollingText label="Send an Email" />
-                <ArrowRight size={16} strokeWidth={2.2} aria-hidden="true" />
-              </a>
+            <SectionReveal y={50} delay={0.1}>
+              <div className="contact-banner__actions">
+                <a href={`mailto:${portfolioData.email}`} className="btn btn--primary btn--md">
+                  <RollingText label="Send an Email" />
+                  <ArrowRight size={16} strokeWidth={2.2} aria-hidden="true" />
+                </a>
 
-              <button type="button" className="btn btn--outline btn--md" onClick={handleCopyEmail}>
-                {copied ? <Check size={15} aria-hidden="true" /> : <Copy size={15} aria-hidden="true" />}
-                <RollingText label={copied ? 'Email Copied' : 'Copy Email'} />
-              </button>
-            </div>
+                <button type="button" className="btn btn--outline btn--md" onClick={handleCopyEmail}>
+                  {copied ? <Check size={15} aria-hidden="true" /> : <Copy size={15} aria-hidden="true" />}
+                  <RollingText label={copied ? 'Email Copied' : 'Copy Email'} />
+                </button>
+              </div>
+            </SectionReveal>
           </div>
 
           <div className="contact-grid">

@@ -235,7 +235,7 @@ h6 {
 .rolling-text__track {
   display: flex;
   flex-direction: column;
-  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.4s cubic-bezier(0.22, 1.25, 0.36, 1);
 }
 
 .btn:hover .rolling-text__track,

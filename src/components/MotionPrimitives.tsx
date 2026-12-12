@@ -1,26 +1,60 @@
 import React from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 
+export const FASTFOLIO_SPRING = {
+  type: 'spring' as const,
+  stiffness: 320,
+  damping: 70,
+  mass: 1,
+};
+
+export const FASTFOLIO_TEXT_SPRING = {
+  type: 'spring' as const,
+  bounce: 0,
+  duration: 0.4,
+};
+
 interface RevealProps {
   children: React.ReactNode;
   className?: string;
   delay?: number;
+  y?: number;
+  mount?: boolean;
 }
 
-export const SectionReveal: React.FC<RevealProps> = ({ children, className, delay = 0 }) => {
+export const SectionReveal: React.FC<RevealProps> = ({
+  children,
+  className,
+  delay = 0,
+  y = 50,
+  mount = false,
+}) => {
   const shouldReduceMotion = useReducedMotion();
 
   if (shouldReduceMotion) {
     return <div className={className}>{children}</div>;
   }
 
+  if (mount) {
+    return (
+      <motion.div
+        className={className}
+        initial={{ opacity: 0.001, y }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ ...FASTFOLIO_SPRING, delay }}
+      >
+        {children}
+      </motion.div>
+    );
+  }
+
   return (
     <motion.div
       className={className}
-      initial={{ opacity: 0, y: 20 }}
+      initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.15 }}
-      transition={{ duration: 0.55, delay, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ ...FASTFOLIO_SPRING, delay }}
     >
       {children}
     </motion.div>
@@ -32,6 +66,7 @@ interface StaggeredTextProps {
   text: string;
   as?: 'h1' | 'h2';
   className?: string;
+  mount?: boolean;
 }
 
 export const StaggeredHeading: React.FC<StaggeredTextProps> = ({
@@ -39,6 +74,7 @@ export const StaggeredHeading: React.FC<StaggeredTextProps> = ({
   text,
   as = 'h2',
   className,
+  mount = false,
 }) => {
   const shouldReduceMotion = useReducedMotion();
   const words = text.split(' ');
@@ -52,6 +88,8 @@ export const StaggeredHeading: React.FC<StaggeredTextProps> = ({
     );
   }
 
+  let runningIndex = 0;
+
   return (
     <Tag id={id} className={className} aria-label={text}>
       {words.map((word, wordIndex) => (
@@ -60,22 +98,28 @@ export const StaggeredHeading: React.FC<StaggeredTextProps> = ({
           style={{ display: 'inline-block', whiteSpace: 'nowrap', marginRight: '0.26em' }}
           aria-hidden="true"
         >
-          {word.split('').map((char, charIndex) => (
-            <motion.span
-              key={`${char}-${charIndex}`}
-              style={{ display: 'inline-block' }}
-              initial={{ opacity: 0, y: 12 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.5 }}
-              transition={{
-                duration: 0.36,
-                delay: (wordIndex * 4 + charIndex) * 0.014,
-                ease: [0.22, 1, 0.36, 1],
-              }}
-            >
-              {char}
-            </motion.span>
-          ))}
+          {word.split('').map((char, charIndex) => {
+            const delay = runningIndex * 0.016;
+            runningIndex += 1;
+            const targetState = { opacity: 1, y: 0, filter: 'blur(0px)' };
+
+            return (
+              <motion.span
+                key={`${char}-${charIndex}`}
+                style={{ display: 'inline-block', willChange: 'transform, filter, opacity' }}
+                initial={{ opacity: 0.001, y: 10, filter: 'blur(10px)' }}
+                animate={mount ? targetState : undefined}
+                whileInView={mount ? undefined : targetState}
+                viewport={mount ? undefined : { once: true, amount: 0.35 }}
+                transition={{
+                  ...FASTFOLIO_TEXT_SPRING,
+                  delay,
+                }}
+              >
+                {char}
+              </motion.span>
+            );
+          })}
         </span>
       ))}
     </Tag>
