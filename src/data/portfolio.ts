@@ -199,7 +199,7 @@ export const portfolioData = {
         ],
         stack: ['React', 'TypeScript', 'Vite', 'Python', 'FastAPI', 'scikit-learn', 'XGBoost', 'Gemini API', 'PostgreSQL', 'Razorpay'],
         githubUrl: 'https://github.com/Kawin13/RecoverAi',
-        liveUrl: 'https://recover-ai-kawin14.vercel.app',
+        liveUrl: 'https://recover-ai-rho-steel.vercel.app/',
         coverImage: '/images/recoverai-cover.jpg',
         architectureSummary: ['FastAPI Ingestion & Guardrails', 'XGBoost Propensity + ERV Engine', 'Gemini Messaging + Live SSE UI'],
         screenshotNote: 'Placeholder preview — project screenshot pending',
