@@ -1,10 +1,26 @@
 import React from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowRight, Code2, Image as ImageIcon } from 'lucide-react';
 import { portfolioData } from '../data/portfolio';
-import { RollingText, SectionReveal, StaggeredHeading } from './MotionPrimitives';
+import { RollingText, StaggeredHeading } from './MotionPrimitives';
+
+const CARD_SPRING = {
+  type: 'spring' as const,
+  stiffness: 320,
+  damping: 70,
+  mass: 1,
+};
+
+const MEDIA_SPRING = {
+  type: 'spring' as const,
+  bounce: 0,
+  delay: 0.7,
+  duration: 1.8,
+};
 
 export const Projects: React.FC = () => {
   const { projectsSection } = portfolioData;
+  const shouldReduceMotion = useReducedMotion();
 
   return (
     <section id="projects" className="section section--surface" aria-labelledby="projects-heading">
@@ -20,12 +36,18 @@ export const Projects: React.FC = () => {
             const isLastOdd =
               projectsSection.projects.length % 2 === 1 &&
               index === projectsSection.projects.length - 1;
+            const columnDelay = index % 2 === 1 ? 0.2 : 0;
 
             return (
-              <SectionReveal
+              <motion.article
                 key={project.id}
-                delay={index * 0.08}
                 className={`project-card${isLastOdd ? ' project-card--wide' : ''}`}
+                initial={shouldReduceMotion ? false : { opacity: 0, y: 50 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={
+                  shouldReduceMotion ? { duration: 0 } : { ...CARD_SPRING, delay: columnDelay }
+                }
               >
                 <div
                   className={`project-card__preview${project.coverImage ? ' project-card__preview--media' : ''}`}
@@ -36,14 +58,22 @@ export const Projects: React.FC = () => {
                   }
                 >
                   {project.coverImage ? (
-                    <img
+                    <motion.img
                       src={project.coverImage}
                       alt={`${project.title} — ${project.subtitle} cover preview`}
                       className="project-card__img"
                       loading="lazy"
+                      initial={shouldReduceMotion ? false : { scale: 1.1 }}
+                      whileInView={{ scale: 1 }}
+                      viewport={{ once: false, amount: 0.15 }}
+                      transition={shouldReduceMotion ? { duration: 0 } : MEDIA_SPRING}
                     />
                   ) : (
-                    <div
+                    <motion.div
+                      initial={shouldReduceMotion ? false : { scale: 1.1 }}
+                      whileInView={{ scale: 1 }}
+                      viewport={{ once: false, amount: 0.15 }}
+                      transition={shouldReduceMotion ? { duration: 0 } : MEDIA_SPRING}
                       style={{
                         height: '100%',
                         padding: '20px',
@@ -114,11 +144,17 @@ export const Projects: React.FC = () => {
                           </div>
                         ))}
                       </div>
-                    </div>
+                    </motion.div>
                   )}
                 </div>
 
-                <div className="project-card__body">
+                <motion.div
+                  className="project-card__body"
+                  initial={shouldReduceMotion ? false : { opacity: 0, y: 50 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.25 }}
+                  transition={shouldReduceMotion ? { duration: 0 } : CARD_SPRING}
+                >
                   <div className="project-card__header">
                     <span className="project-card__meta">{project.subtitle}</span>
                     <h3>{project.title}</h3>
@@ -162,8 +198,8 @@ export const Projects: React.FC = () => {
                       </a>
                     )}
                   </div>
-                </div>
-              </SectionReveal>
+                </motion.div>
+              </motion.article>
             );
           })}
         </div>
