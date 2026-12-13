@@ -106,10 +106,6 @@ export const Hero: React.FC = () => {
               width={494}
               height={426}
             />
-            <div className="hero__portrait-caption">
-              <strong>{portfolioData.brand}</strong>
-              <span>{portfolioData.location}</span>
-            </div>
           </motion.div>
         </div>
       </div>

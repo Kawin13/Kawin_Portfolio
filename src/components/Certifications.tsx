@@ -5,6 +5,7 @@ import { SectionReveal, StaggeredHeading } from './MotionPrimitives';
 
 export const Certifications: React.FC = () => {
   const { certificationsSection } = portfolioData;
+  const nonFeaturedCount = certificationsSection.certifications.filter((c) => !c.featured).length;
 
   return (
     <section
@@ -25,10 +26,16 @@ export const Certifications: React.FC = () => {
 
         <SectionReveal y={50}>
           <div className="certs-grid">
-            {certificationsSection.certifications.map((cert) => (
+            {certificationsSection.certifications.map((cert, index) => {
+              const isSpanning =
+                Boolean(cert.featured) ||
+                (index === certificationsSection.certifications.length - 1 &&
+                  nonFeaturedCount % 2 === 1);
+
+              return (
               <article
                 key={cert.id}
-                className={`cert-card${cert.featured ? ' cert-card--featured' : ''}`}
+                className={`cert-card${isSpanning ? ' cert-card--featured' : ''}`}
               >
                 <div className="cert-card__top">
                   <div>
@@ -61,7 +68,8 @@ export const Certifications: React.FC = () => {
                   ))}
                 </ul>
               </article>
-            ))}
+              );
+            })}
           </div>
 
           <div className="hackathons-strip">

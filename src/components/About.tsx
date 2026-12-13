@@ -25,13 +25,26 @@ export const About: React.FC = () => {
             <div className="about-card">
               <div className="about-card__paragraphs">
                 {about.paragraphs.map((paragraph, index) => (
-                  <p key={index} style={{ color: index === 0 ? 'rgba(255,255,255,0.78)' : 'var(--text-muted)' }}>
+                  <p
+                    key={index}
+                    style={{
+                      color: index === 0 ? 'rgba(255, 255, 255, 0.86)' : 'var(--text-muted)',
+                    }}
+                  >
                     {paragraph}
                   </p>
                 ))}
               </div>
-              <div style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--text-tertiary)' }}>
-                {about.seeking}
+
+              <div className="about-card__seeking">
+                <span className="about-card__seeking-label">Seeking</span>
+                <ul className="about-card__seeking-list" aria-label="Target internship roles">
+                  {about.seekingRoles.map((role) => (
+                    <li key={role} className="about-seeking-pill">
+                      {role}
+                    </li>
+                  ))}
+                </ul>
               </div>
             </div>
 

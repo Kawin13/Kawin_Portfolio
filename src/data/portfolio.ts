@@ -87,6 +87,13 @@ export const portfolioData = {
     heading: 'Engineering Practical Software & AI Systems',
     subtitle: '',
     seeking: 'Seeking: Full-Stack Development • Software Engineering • Python • Java • AI Internships',
+    seekingRoles: [
+      'Full-Stack Development',
+      'Software Engineering',
+      'Python',
+      'Java',
+      'AI Internships',
+    ],
     paragraphs: [
       'I am a third-year B.Tech Artificial Intelligence and Data Science student at VSB Engineering College, Karur (2024–2028), with a strong interest in full-stack development, software engineering, and applied artificial intelligence.',
       'I enjoy transforming ideas into functional software through backend development, responsive user interfaces, database integration, and AI-powered features.',
@@ -102,6 +109,7 @@ export const portfolioData = {
       {
         label: 'Core Focus',
         value: 'Full-Stack Development & Applied AI',
+        sub: 'FastAPI, Spring Boot, React, TypeScript & Applied AI',
       },
       {
         label: 'Languages',
@@ -223,25 +231,6 @@ export const portfolioData = {
         screenshotNote: 'Placeholder preview — project screenshot pending',
       },
       {
-        id: 'crowd-density',
-        title: 'Crowd Density Monitoring & Management System',
-        subtitle: 'Three-Service Real-Time Occupancy Intelligence Platform',
-        description:
-          'A real-time crowd monitoring system that processes CCTV streams and uploaded videos to detect people, monitor occupancy levels, and generate automated safety alerts.',
-        features: [
-          'YOLOv8-based person detection using live RTSP streams and uploaded videos.',
-          'Crowd capacity monitoring with a five-level risk classification system.',
-          'Java 21 Spring Boot REST API with JWT authentication and role-based access control.',
-          'Occupancy analytics, including hourly and peak-hour statistics.',
-          'PDF and Excel compliance report generation.',
-          'Three-service architecture with Docker Compose containerization.',
-        ],
-        stack: ['React.js', 'Vite', 'Java 21', 'Spring Boot', 'FastAPI', 'YOLOv8', 'MySQL', 'Docker Compose'],
-        githubUrl: 'https://github.com/Kawin13/Crowd-density-monitoring-and-management-system',
-        architectureSummary: ['React.js + Vite Dashboard', 'Spring Boot 3.2 REST API', 'FastAPI + YOLOv8 + MySQL'],
-        screenshotNote: 'Placeholder preview — project screenshot pending',
-      },
-      {
         id: 'growvia',
         title: 'Growvia',
         subtitle: 'India-Wide Peer-to-Peer Learning & Skill Exchange Platform',
@@ -260,6 +249,25 @@ export const portfolioData = {
         liveUrl: 'https://growvia-eight.vercel.app',
         coverImage: '/images/growvia-cover.jpg',
         architectureSummary: ['React + TypeScript + Tailwind UI', 'FastAPI + WebSocket + Redis', 'PostgreSQL (Supabase) + Docker'],
+        screenshotNote: 'Placeholder preview — project screenshot pending',
+      },
+      {
+        id: 'crowd-density',
+        title: 'Crowd Density Monitoring & Management System',
+        subtitle: 'Three-Service Real-Time Occupancy Intelligence Platform',
+        description:
+          'A real-time crowd monitoring system that processes CCTV streams and uploaded videos to detect people, monitor occupancy levels, and generate automated safety alerts.',
+        features: [
+          'YOLOv8-based person detection using live RTSP streams and uploaded videos.',
+          'Crowd capacity monitoring with a five-level risk classification system.',
+          'Java 21 Spring Boot REST API with JWT authentication and role-based access control.',
+          'Occupancy analytics, including hourly and peak-hour statistics.',
+          'PDF and Excel compliance report generation.',
+          'Three-service architecture with Docker Compose containerization.',
+        ],
+        stack: ['React.js', 'Vite', 'Java 21', 'Spring Boot', 'FastAPI', 'YOLOv8', 'MySQL', 'Docker Compose'],
+        githubUrl: 'https://github.com/Kawin13/Crowd-density-monitoring-and-management-system',
+        architectureSummary: ['React.js + Vite Dashboard', 'Spring Boot 3.2 REST API', 'FastAPI + YOLOv8 + MySQL'],
         screenshotNote: 'Placeholder preview — project screenshot pending',
       },
     ] satisfies ProjectItem[],
@@ -384,7 +392,7 @@ export const portfolioData = {
       },
     ] satisfies CertificationGroup[],
     hackathons: [
-      'SNS iHUB 24-Hour Hackathon, Coimbatore (22–23 August 2026) — Presented RecoverAI.',
+      'Oblivion Hackathon, SNS College of Technology, Coimbatore.',
       'THIRAN — Sri Eshwar College of Engineering.',
       'Build With AI — Innovatex 4.0 International Tech Fest.',
       'Fastathon — SRM Institute of Science and Technology.',
