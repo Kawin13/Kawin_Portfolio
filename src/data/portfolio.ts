@@ -241,6 +241,27 @@ export const portfolioData = {
         architectureSummary: ['React.js + Vite Dashboard', 'Spring Boot 3.2 REST API', 'FastAPI + YOLOv8 + MySQL'],
         screenshotNote: 'Placeholder preview — project screenshot pending',
       },
+      {
+        id: 'growvia',
+        title: 'Growvia',
+        subtitle: 'India-Wide Peer-to-Peer Learning & Skill Exchange Platform',
+        description:
+          'Growvia is a student-focused peer-learning platform designed to connect college students across India through knowledge sharing and skill exchange. It enables students to discover peers, share their expertise, learn new skills, and collaborate through a community-driven learning experience.',
+        features: [
+          'Student profiles showcasing skills, interests, and areas of expertise.',
+          'Skill discovery to connect learners with students willing to teach.',
+          'Peer-to-peer learning requests and session scheduling.',
+          'Messaging and communication between students.',
+          'Learning session completion tracking and peer reviews.',
+          'Credit-based learning model that encourages knowledge sharing.',
+        ],
+        stack: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Python', 'FastAPI', 'SQLAlchemy', 'PostgreSQL', 'Supabase', 'Redis', 'Docker'],
+        githubUrl: 'https://github.com/Kawin13/Growvia',
+        liveUrl: 'https://growvia-eight.vercel.app',
+        coverImage: '/images/growvia-cover.jpg',
+        architectureSummary: ['React + TypeScript + Tailwind UI', 'FastAPI + WebSocket + Redis', 'PostgreSQL (Supabase) + Docker'],
+        screenshotNote: 'Placeholder preview — project screenshot pending',
+      },
     ] satisfies ProjectItem[],
   },
   experienceSection: {
