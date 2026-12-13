@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { ArrowRight, Check, Copy, Github, Linkedin, Mail, Phone } from 'lucide-react';
+import { ArrowRight, Github, Linkedin, Mail, Phone } from 'lucide-react';
 import { portfolioData } from '../data/portfolio';
 import { RollingText, SectionReveal, StaggeredHeading } from './MotionPrimitives';
 
@@ -13,18 +13,7 @@ const CTA_MEDIA_SPRING = {
 
 export const Contact: React.FC = () => {
   const { contactSection } = portfolioData;
-  const [copied, setCopied] = useState(false);
   const shouldReduceMotion = useReducedMotion();
-
-  const handleCopyEmail = async () => {
-    try {
-      await navigator.clipboard.writeText(portfolioData.email);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 2200);
-    } catch {
-      window.location.href = `mailto:${portfolioData.email}`;
-    }
-  };
 
   return (
     <section id="contact" className="section section--surface" aria-labelledby="contact-heading">
@@ -64,11 +53,6 @@ export const Contact: React.FC = () => {
                     <RollingText label="Send an Email" />
                     <ArrowRight size={16} strokeWidth={2.2} aria-hidden="true" />
                   </a>
-
-                  <button type="button" className="btn btn--outline btn--md" onClick={handleCopyEmail}>
-                    {copied ? <Check size={15} aria-hidden="true" /> : <Copy size={15} aria-hidden="true" />}
-                    <RollingText label={copied ? 'Email Copied' : 'Copy Email'} />
-                  </button>
                 </div>
               </SectionReveal>
             </div>
