@@ -267,6 +267,7 @@ export const portfolioData = {
         ],
         stack: ['React.js', 'Vite', 'Java 21', 'Spring Boot', 'FastAPI', 'YOLOv8', 'MySQL', 'Docker Compose'],
         githubUrl: 'https://github.com/Kawin13/Crowd-density-monitoring-and-management-system',
+        coverImage: '/images/crowd-density-cover.jpg',
         architectureSummary: ['React.js + Vite Dashboard', 'Spring Boot 3.2 REST API', 'FastAPI + YOLOv8 + MySQL'],
         screenshotNote: 'Placeholder preview — project screenshot pending',
       },
