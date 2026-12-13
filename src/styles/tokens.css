@@ -8,8 +8,8 @@
 
   /* Text Hierarchy */
   --text-primary: #ffffff;
-  --text-muted: rgba(255, 255, 255, 0.56);
-  --text-tertiary: rgba(255, 255, 255, 0.74);
+  --text-muted: rgba(255, 255, 255, 0.6);
+  --text-tertiary: rgba(255, 255, 255, 0.78);
 
   /* Buttons & Accents */
   --btn-primary-bg: #ffffff;
@@ -20,8 +20,8 @@
   --accent-available: #1dbf73;
 
   /* Typography */
-  --font-heading: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-body: 'InterDisplay', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-heading: 'Plus Jakarta Sans', 'InterDisplay', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: 'Inter', 'InterDisplay', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, monospace;
 
   /* Radii */
