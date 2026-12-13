@@ -166,7 +166,6 @@ export const portfolioData = {
           { name: 'Git', iconKey: 'git' },
           { name: 'GitHub', iconKey: 'github' },
           { name: 'Docker', iconKey: 'docker' },
-          { name: 'Docker Compose', iconKey: 'docker' },
           { name: 'Visual Studio Code', iconKey: 'vscode' },
           { name: 'MySQL Workbench', iconKey: 'mysql' },
           { name: 'Figma', iconKey: 'figma' },
