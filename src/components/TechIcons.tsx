@@ -276,6 +276,26 @@ export const TechIcon: React.FC<TechIconProps> = ({ iconKey, size = 22 }) => {
         </svg>
       );
 
+    case 'figma':
+      return (
+        <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M8.5 2.5A3 3 0 0 0 8.5 8.5H12V2.5H8.5Z" fill="#F24E1E" />
+          <path d="M12 2.5V8.5H15.5A3 3 0 1 0 15.5 2.5H12Z" fill="#FF7262" />
+          <path d="M8.5 8.5A3 3 0 0 0 8.5 14.5H12V8.5H8.5Z" fill="#A259FF" />
+          <circle cx="15" cy="11.5" r="3" fill="#1ABCFE" />
+          <path d="M8.5 14.5A3 3 0 1 0 12 17.5V14.5H8.5Z" fill="#0ACF83" />
+        </svg>
+      );
+
+    case 'framer':
+      return (
+        <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M5 3H19V9H12L5 3Z" fill="#0099FF" />
+          <path d="M5 9H12L19 15H5V9Z" fill="#0066FF" />
+          <path d="M5 15H12V21L5 15Z" fill="#0044CC" />
+        </svg>
+      );
+
     case 'vscode':
     default:
       return (
