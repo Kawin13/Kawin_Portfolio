@@ -1,4 +1,5 @@
 import React from 'react';
+import { Analytics } from '@vercel/analytics/react';
 import { MotionConfig } from 'framer-motion';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
@@ -26,6 +27,7 @@ export const App: React.FC = () => {
         <Contact />
       </main>
       <Footer />
+      <Analytics />
     </MotionConfig>
   );
 };
